@@ -455,7 +455,7 @@ compile_mesa(){
 
 	setup_android_toolchain
 
-	echo "Configuring ..."
+		echo "Configuring ..."
 	(cd "$srcdir" && meson setup "$builddir" \
 		--cross-file "$workdir/android-aarch64.txt" \
 		--native-file "$workdir/native.txt" \
@@ -467,6 +467,7 @@ compile_mesa(){
 		-Dvideo-codecs= \
 		-Dplatform-sdk-version="$platform_sdkver" \
 		-Dandroid-stub=true \
+		-Dandroid-strict=false \
 		-Dgallium-drivers= \
 		-Dvulkan-drivers=freedreno \
 		-Dvulkan-beta=true \
